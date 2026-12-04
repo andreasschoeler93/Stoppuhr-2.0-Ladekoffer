@@ -168,8 +168,9 @@ Vor jedem Tag die Größe prüfen und bei Bedarf Code einsparen (z. B. kein `ssc
 
 Aktualisiert der Pi (ab v0.36.0) gerade Taster, steht in seiner Antwort auf `POST /api/charger` die Restzeit `ota_hold_ms`.
 Solange sie größer 0 ist, schaltet der Koffer alle 10 Startkontakte (Wake-Pins an `U5`) ein, damit sich die Taster beim Update nicht
-ausschalten. Die Zeit stellt man im Dashboard ein (Standard 300 s, 0 = aus). Ein Weckablauf hat Vorrang; danach werden die Kontakte
-wieder gehalten. Bleibt die Meldung aus, enden die Kontakte nach der zuletzt gemeldeten Restzeit.
+ausschalten. Die Zeit stellt man im Dashboard ein (Standard 300 s, 0 = aus). Ein Weckablauf oder Pin-Test hat Vorrang:
+Die gehaltenen Kontakte werden dafür zunächst freigegeben und anschließend wieder gehalten, sofern die Restzeit noch läuft.
+Bleibt die Meldung aus, enden die Kontakte nach der zuletzt gemeldeten Restzeit.
 
 ## Versionierung
 

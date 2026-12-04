@@ -177,7 +177,12 @@ String takeCompletedRequestId() {
 void update() {
   const uint32_t now = millis();
   if (running || pinTest) {
-    holdApplied = false;  // Pins werden vom Ablauf veraendert, danach neu setzen
+    if (holdApplied) {
+      for (uint8_t i = 0; i < cfg::SLOT_COUNT; i++) {
+        mcp.digitalWrite(cfg::Wake::DEFAULT_PINS[i], activeLow ? HIGH : LOW);
+      }
+      holdApplied = false;
+    }
   } else if (mcpUp && holdWanted != holdApplied) {
     const bool level = activeLow ? !holdWanted : holdWanted;
     for (uint8_t i = 0; i < cfg::SLOT_COUNT; i++) mcp.digitalWrite(cfg::Wake::DEFAULT_PINS[i], level ? HIGH : LOW);
